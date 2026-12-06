@@ -1,0 +1,638 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PlayerFlagg — Minecraft Plugin</title>
+
+<style>
+:root {
+    --bg: #090c0a;
+    --surface: #111713;
+    --border: #28342b;
+    --green: #55e68a;
+    --text: #f1f5f1;
+    --muted: #9ba69e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* NAVBAR */
+
+header {
+    height: 76px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: rgba(9,12,10,.96);
+    z-index: 10;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--green);
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    font-size: 13px;
+    color: var(--muted);
+    transition: .2s;
+}
+
+nav a:hover {
+    color: var(--green);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 580px;
+    padding: 125px 20px 110px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(53,133,77,.18),
+            transparent 65%
+        );
+}
+
+.tag {
+    border: 1px solid #315b3c;
+    background: #14251a;
+    color: var(--green);
+    padding: 7px 15px;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 8vw, 78px);
+    line-height: 1.15;
+    letter-spacing: -3px;
+    margin-top: 35px;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: var(--green);
+}
+
+.hero p {
+    max-width: 570px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 2;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 38px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 24px;
+    font-size: 13px;
+    font-weight: bold;
+    border: 1px solid var(--border);
+    transition: .2s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.primary {
+    background: var(--green);
+    color: #07120a;
+    border-color: var(--green);
+}
+
+.secondary {
+    background: var(--surface);
+    color: white;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 100px 8%;
+}
+
+.section-heading {
+    margin-bottom: 45px;
+}
+
+.section-heading small {
+    color: var(--green);
+    letter-spacing: 2px;
+    font-size: 11px;
+}
+
+.section-heading h2 {
+    font-size: 34px;
+    letter-spacing: -1px;
+    margin-top: 15px;
+    line-height: 1.4;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 18px;
+    line-height: 2;
+    max-width: 550px;
+}
+
+/* FEATURES */
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(220px, 1fr)
+    );
+    gap: 20px;
+}
+
+.feature {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 32px;
+    transition: .25s;
+}
+
+.feature:hover {
+    border-color: #4b875a;
+    transform: translateY(-4px);
+}
+
+.feature svg {
+    width: 27px;
+    height: 27px;
+    color: var(--green);
+}
+
+.feature h3 {
+    font-size: 17px;
+    margin-top: 25px;
+    margin-bottom: 14px;
+}
+
+.feature p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* DOWNLOAD */
+
+.download-section {
+    background: #0e130f;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+}
+
+.download-section h2 {
+    font-size: 34px;
+    margin-bottom: 22px;
+}
+
+.download-section h2 span {
+    color: var(--green);
+}
+
+.download-section p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+    max-width: 520px;
+    margin: auto;
+}
+
+.download-section .buttons {
+    margin-top: 35px;
+}
+
+/* SOCIALS */
+
+.social-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(190px, 1fr)
+    );
+    gap: 18px;
+}
+
+.social {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 26px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: .2s;
+}
+
+.social:hover {
+    border-color: var(--green);
+    background: #151d17;
+}
+
+.social svg {
+    width: 27px;
+    height: 27px;
+}
+
+.social strong {
+    font-size: 14px;
+}
+
+.social small {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 32px 8%;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+footer span {
+    line-height: 2;
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+
+    header {
+        padding: 0 5%;
+        height: 68px;
+    }
+
+    nav {
+        gap: 13px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .hero {
+        padding: 105px 22px 90px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    section {
+        padding: 75px 5%;
+    }
+
+    .section-heading h2,
+    .download-section h2 {
+        font-size: 29px;
+    }
+
+    .feature {
+        padding: 27px;
+    }
+
+    footer {
+        justify-content: center;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+
+    <a href="#" class="logo">
+        Player<span>Flagg</span>
+    </a>
+
+    <nav>
+        <a href="#features">Features</a>
+        <a href="#download">Download</a>
+        <a href="#socials">Socials</a>
+    </nav>
+
+</header>
+
+<!-- HERO -->
+
+<div class="hero">
+
+    <span class="tag">MINECRAFT PLUGIN + MINECRAFT MODE</span>
+
+    <h1>
+        Player<span>Flagg</span>
+    </h1>
+
+    <p>
+        Bring country flags to your Minecraft server.
+
+        A simple and useful plugin / mod designed to make
+        your server community more connected.
+    </p>
+
+    <div class="buttons">
+
+        <a class="btn primary"
+           href="https://modrinth.com/project/Kuy6Tmem"
+           target="_blank">
+
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor"
+                 stroke-width="2">
+                <path d="M12 3v12m-5-5 5 5 5-5"/>
+                <path d="M5 17v4h14v-4"/>
+            </svg>
+
+            Download Plugin
+        </a>
+
+        <a class="btn secondary"
+           href="https://discord.gg/y4NxzvvPeN"
+           target="_blank">
+
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19.7 5.4a18 18 0 0 0-4.5-1.4l-.6 1.2a16 16 0 0 0-5.2 0l-.6-1.2a18 18 0 0 0-4.5 1.4C1.5 9.5.7 13.5 1.1 17.5a18 18 0 0 0 5.5 2.8l1.2-2a11 11 0 0 1-1.9-.9l.5-.4a13 13 0 0 0 11.2 0l.5.4a11 11 0 0 1-1.9.9l1.2 2a18 18 0 0 0 5.5-2.8c.5-4.6-.8-8.5-3.2-12.1ZM8.5 14.7c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8Zm7 0c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8Z"/>
+            </svg>
+
+            PlayerFlagg+
+        </a>
+
+    </div>
+
+</div>
+
+<!-- FEATURES -->
+
+<section id="features">
+
+    <div class="section-heading">
+
+        <small>PLUGIN FEATURES</small>
+
+        <h2>Everything you need.</h2>
+
+        <p>
+            Discover the tools and features available
+            with the PlayerFlagg Minecraft plugin.
+        </p>
+
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature">
+
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.7">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M2 12h20"/>
+                <path d="M12 2a15 15 0 0 1 0 20"/>
+                <path d="M12 2a15 15 0 0 0 0 20"/>
+            </svg>
+
+            <h3>Country Detection</h3>
+
+            <p>
+                Identify player countries through
+                supported geolocation services.
+            </p>
+
+        </div>
+
+        <div class="feature">
+
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.7">
+                <path d="M4 5h16v14H4z"/>
+                <path d="M4 9h16"/>
+                <path d="M9 5v14"/>
+            </svg>
+
+            <h3>Country Flags</h3>
+
+            <p>
+                Bring country flag information
+                into your Minecraft server.
+            </p>
+
+        </div>
+
+        <div class="feature">
+
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.7">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19 13.5a7 7 0 0 0 0-3l2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L13.5 3h-4L9 5a8 8 0 0 0-2.6 1.5L4 5.5 2 9l2 1.5a7 7 0 0 0 0 3L2 15l2 3.5 2.4-1A8 8 0 0 0 9 19l.5 2h4l.5-2a8 8 0 0 0 2.6-1.5l2.4 1L21 15z"/>
+            </svg>
+
+            <h3>Customization</h3>
+
+            <p>
+                A Minecraft plugin experience
+                designed for server communities.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- DOWNLOAD -->
+
+<section class="download-section" id="download">
+
+    <h2>Get <span>PlayerFlagg</span></h2>
+
+    <p>
+        Ready to use PlayerFlagg on your Minecraft server?
+
+        Visit the official Modrinth project page
+        to download the plugin.
+    </p>
+
+    <div class="buttons">
+
+        <a class="btn primary"
+           href="https://modrinth.com/project/Kuy6Tmem"
+           target="_blank">
+
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2">
+                <path d="M12 3v12m-5-5 5 5 5-5"/>
+                <path d="M5 17v4h14v-4"/>
+            </svg>
+
+            Download on Modrinth
+        </a>
+
+    </div>
+
+</section>
+
+<!-- SOCIALS -->
+
+<section id="socials">
+
+    <div class="section-heading">
+
+        <small>OUR COMMUNITY</small>
+
+        <h2>Find us online.</h2>
+
+        <p>
+            Follow PlayerFlagg, explore our projects
+            and connect with the community.
+        </p>
+
+    </div>
+
+    <div class="social-grid">
+
+        <!-- DISCORD -->
+
+        <a class="social"
+           href="https://discord.gg/y4NxzvvPeN"
+           target="_blank">
+
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19.7 5.4a18 18 0 0 0-4.5-1.4l-.6 1.2a16 16 0 0 0-5.2 0l-.6-1.2a18 18 0 0 0-4.5 1.4C1.5 9.5.7 13.5 1.1 17.5a18 18 0 0 0 5.5 2.8l1.2-2a11 11 0 0 1-1.9-.9l.5-.4a13 13 0 0 0 11.2 0l.5.4a11 11 0 0 1-1.9.9l1.2 2a18 18 0 0 0 5.5-2.8c.5-4.6-.8-8.5-3.2-12.1ZM8.5 14.7c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8Zm7 0c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8Z"/>
+            </svg>
+
+            <div>
+                <strong>Discord</strong>
+                <small>Join our community</small>
+            </div>
+
+        </a>
+
+        <!-- YOUTUBE -->
+
+        <a class="social"
+           href="https://youtube.com/@its_ar-here?si=111AcGeIf56e1d1I"
+           target="_blank">
+
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23 7a3 3 0 0 0-2-2C19 4.5 12 4.5 12 4.5s-7 0-9 .5a3 3 0 0 0-2 2A31 31 0 0 0 .5 12 31 31 0 0 0 1 17a3 3 0 0 0 2 2c2 .5 9 .5 9 .5s7 0 9-.5a3 3 0 0 0 2-2 31 31 0 0 0 .5-5A31 31 0 0 0 23 7ZM9.5 15.5v-7l6 3.5-6 3.5Z"/>
+            </svg>
+
+            <div>
+                <strong>YouTube</strong>
+                <small>Watch our videos</small>
+            </div>
+
+        </a>
+
+        <!-- GITHUB -->
+
+        <a class="social"
+           href="https://github.com/AR25Probanda"
+           target="_blank">
+
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 .9A11.1 11.1 0 0 0 8.5 22.5c.6.1.8-.2.8-.6v-2.1c-3.4.7-4.1-1.4-4.1-1.4-.5-1.3-1.2-1.7-1.2-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6.1 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.8-2.9 5.8-5.6 6.1.4.3.8 1 .8 2v3c0 .4.2.7.8.6A11.1 11.1 0 0 0 12 .9Z"/>
+            </svg>
+
+            <div>
+                <strong>GitHub</strong>
+                <small>Explore our projects</small>
+            </div>
+
+        </a>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <span>© 2026 PlayerFlagg. All rights reserved.</span>
+
+    <span>Made for Minecraft communities.</span>
+
+</footer>
+
+</body>
+</html>
